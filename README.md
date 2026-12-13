@@ -1,6 +1,6 @@
 # RELATIVE. — 相对时间
 
-公元 2186 年，从十个航站中选两个，看看一次近光速旅行会让你与故乡相差多少年。React 18、TypeScript、Vite 5，纯前端，星图和 PNG 票根均在浏览器本地绘制。
+公元 2186 年，从24 个真实航站和 20 个科幻航站中选两个，看看一次近光速旅行会让你与故乡相差多少年。React 18、TypeScript、Vite 5，纯前端，星图和 PNG 票根均在浏览器本地绘制。
 
 ## 本地运行
 
@@ -21,11 +21,13 @@ npm run dev
 
 「返回出发地」会反向飞行，并继续累加两只时钟、年龄与日期。「再次启航」开启独立的新实验，以刚抵达的航站作为默认起点，重新从 2186-01-01 出发。
 
+点「科幻航站」或起终点站名可切换真实星空和科幻航站。星图保留十个常驻地点，选中的其他航站会自动出现在图中。支持搜索作品名和跨作品航行。科幻坐标为本模拟自行设定，航时沿用相同的物理模型。
+
 ## 物理与数据
 
 航站背景为虚构。所有恒星锁定在共同静止参考系内，地球近似太阳系原点。忽略引力、星体相对运动和加减速。天空布局仅为示意，实际距离独立计算。
 
-- 原始位置取自 [NASA HEASARC · Hipparcos New Astrometric Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipnewcat.html)，van Leeuwen (2007)，历元 J1991.25。`src/model.ts` 保存九个 HIP 编号、赤经、赤纬及视差。以视差换算日心距离，再转换为三维直角坐标，取两点间欧氏距离。
+- 原始位置取自 [NASA HEASARC · Hipparcos New Astrometric Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/all/hipnewcat.html)，van Leeuwen (2007)，历元 J1991.25。`src/model.ts` 保存23 个 HIP 编号、赤经、赤纬及视差。以视差换算日心距离，再转换为三维直角坐标，取两点间欧氏距离。
 - β = v/c，限定 0 < β < 1。距离 D 用光年表示，坐标时间 t = D/β，固有时间 τ = t√(1−β²)，时差 Δ = t−τ。公式可查 [OpenStax](https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation)，距离背景见 [NASA](https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html)。
 - 舰载时钟与出发地时钟共用航程完成比例。出发地读数代表共同参考系坐标时间，未模拟望远镜实时接收的光信号。
 - 以儒略年（365.25 日）将累计坐标时间转换为公历抵达年份。年龄直接加上相应累计年数。计算保留浮点精度，显示时取两位小数。

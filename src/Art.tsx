@@ -33,9 +33,18 @@ export const Sky=memo(function Sky(){
 export function MapChart({a,b,distance,selectingFrom,pick}:{
  a:Station; b:Station; distance:number; selectingFrom:boolean; pick:(s:Station)=>void
 }){
- const midX=(a.x+b.x)/2, midY=(a.y+b.y)/2
+ // Keep the original landmarks. Additional endpoints use two open spaces.
+ const positions=[[24,68],[74,35],[39,29],[13,40],[53,72],[87,62],[63,18],[40,87],[85,85],[20,18],[57,43],[33,52]]
+ const landmarks=stations.slice(0,10)
+ const visible=[...landmarks,...[a,b].filter(s=>!landmarks.includes(s))].map((station,index)=>{
+   const [x,y]=positions[index]
+   return {station,x,y}
+ })
+ const start=visible.find(node=>node.station===a)!
+ const end=visible.find(node=>node.station===b)!
+ const midX=(start.x+end.x)/2, midY=(start.y+end.y)/2
  // Choose the clearer side of the route for the distance label.
- const score=(y:number)=>Math.min(...stations.map(s=>Math.hypot(s.x-midX,(s.y+3-y)*1.2)))
+ const score=(y:number)=>Math.min(...visible.map(s=>Math.hypot(s.x-midX,(s.y+3-y)*1.2)))
  const y1=Math.max(7,midY-8), y2=Math.min(94,midY+8)
  return <section className="map" aria-label={'星图，当前选择'+(selectingFrom?'出发地':'目的地')}>
    <Sky/>
@@ -43,10 +52,10 @@ export function MapChart({a,b,distance,selectingFrom,pick}:{
      {[60,105,151,195].map(r=><circle key={r} cx="185" cy="150" r={r}/>)}
    </svg>
    <svg className="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-     <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" strokeDasharray="4 5"/>
+     <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="currentColor" strokeWidth="1.2" vectorEffect="non-scaling-stroke" strokeDasharray="4 5"/>
    </svg>
-   <span className="distance" style={{left:midX+'%',top:(score(y1)>score(y2)?y1:y2)+'%'}}>{distance.toFixed(2)} 光年</span>
-   {stations.map(s=><button key={s.code} className={'star-node '+(s===a?'origin':s===b?'target':'')} style={{left:s.x+'%',top:s.y+'%'}} onClick={()=>pick(s)} aria-label={s.name+'，'+(s===a?'出发地':s===b?'目的地':('设为'+(selectingFrom?'出发地':'目的地')))}><i/><span>{s.name}</span></button>)}
+   <span className={visible.length>10?"distance simulated":"distance"} style={{left:midX+'%',top:(score(y1)>score(y2)?y1:y2)+'%'}}>{a.story||b.story?'模拟 · ':''}{distance.toFixed(2)} 光年</span>
+   {visible.map(({station:s,x,y})=><button key={s.code} className={'star-node '+(s===a?'origin':s===b?'target':'')} style={{left:x+'%',top:y+'%'}} onClick={()=>pick(s)} aria-label={s.name+'，'+(s===a?'出发地':s===b?'目的地':('设为'+(selectingFrom?'出发地':'目的地')))}><i/><span>{s.name}</span></button>)}
  </section>
 }
 

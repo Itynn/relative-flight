@@ -96,3 +96,16 @@ dialog p{font-size:13px;line-height:1.8;color:#bebebb}dialog h3{font-size:15px;m
 
 .horizon{overflow:hidden}
 .horizon::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07 .34' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h240v70H0z' opacity='.8'/%3E%3C/svg%3E");opacity:.4;mix-blend-mode:soft-light}
+.chart-wrap{position:relative}
+.fiction-link{position:absolute;right:0;top:0;z-index:4;color:#e7e6e2;font-size:13px;letter-spacing:1px;min-height:38px}
+.picker small,.options small{color:#aaa;font-size:11px}
+.catalog{display:flex;gap:20px;margin:9px 0}
+.catalog button{height:36px;font-size:14px;color:#999}
+.catalog [aria-pressed=true]{color:white;border-bottom:1px solid}
+dialog .simulation{font-size:11px;line-height:1.6}
+.options button{text-align:left}
+.options small{margin-left:7px}
+.options em{display:block;font-size:12px;font-style:normal;color:#bbb;margin-top:5px}
+.clock .long-time{font-size:clamp(24px,7.7vw,38px)}
+.distance{white-space:nowrap}
+.distance.simulated{inset:0 auto auto var(--pad)!important;transform:none;line-height:38px;color:#ccc}
